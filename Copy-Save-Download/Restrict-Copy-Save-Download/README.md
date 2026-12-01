@@ -1,26 +1,24 @@
-## React PPTX Editor \- Restricted Viewer Sample
+## React PPTX Editor - Restricted Viewer Sample
 
-This sample demonstrates how to configure the **Syncfusion React PPTX Editor** as a restricted presentation viewer in a secure environment. It disables common user actions such as copying, downloading, printing, and browser save/print shortcuts.
+This sample demonstrates how to configure the **Syncfusion React PPTX Editor** as a restricted presentation viewer. It disables copy, text selection, printing, downloading, and the Ctrl/Cmd+C, Ctrl/Cmd+S, and Ctrl/Cmd+P keyboard shortcuts.
 
 ### Features
 
-- Loads and displays PPTX presentations.
-- Disables copying through editor commands using `enableCopy={false}`.
-- Disables text selection using `enableTextSelection={false}`.
-- Disables presentation export using `enableDownload={false}`.
-- Disables print functionality using `enablePrint={false}`.
-- Blocks native `Copy` and `Cut` operations.
-- Blocks browser save (`Ctrl/Cmd + S`) and print (`Ctrl/Cmd + P`) shortcuts.
-- Demonstrates how to hide ribbon commands such as **Copy**.
+- Loads the sample presentation from Syncfusion's document resources.
+- Disables copying through the Ribbon UI and context menu with `enableCopy={false}`.
+- Disables text selection with `enableTextSelection={false}`.
+- Removes the Print option from the File menu with `enablePrint={false}`.
+- Removes the Export option from the File menu with `enableDownload={false}`.
+- Handles Ctrl/Cmd+C, Ctrl/Cmd+S, and Ctrl/Cmd+P in the editor's `keyDown` event to prevent the built-in editor and browser actions.
 
-> **Note:** These restrictions help prevent content extraction from within the application. However, complete prevention of content capture is not possible in browser\-based applications, as users may still use external tools such as operating system screen\-capture utilities.
+> **Note:** These restrictions prevent common content extraction actions within the application, but cannot completely prevent capture. Users may still use operating system screenshot tools, screen recording software, or external devices.
 
 ---
 
 ## Prerequisites
 
-- Node.js 18\+
-- React 18\+
+- Node.js 18+
+- React 18+
 - Syncfusion React PPTX Editor package
 
 ---
@@ -39,46 +37,13 @@ npm install
 
 | Property | Description |
 | --- | --- |
-| `enableCopy={false}` | Disables copy operations provided by the PPTX Editor. |
+| `enableCopy={false}` | Disables copying through the PPTX Editor Ribbon UI and context menu. |
 | `enableTextSelection={false}` | Prevents users from selecting slide content. |
-| `enableDownload={false}` | Disables the **File → Export** option. |
-| `enablePrint={false}` | Disables the **File → Print** option. |
+| `enableDownload={false}` | Removes the **File → Export** option. |
+| `enablePrint={false}` | Removes the **File → Print** option. |
+| `keyDown={onKeyDown}` | Handles Ctrl/Cmd+C, Ctrl/Cmd+S, and Ctrl/Cmd+P shortcuts. |
 
----
-
-## Additional Restrictions
-
-### Hide Copy Command
-
-```Typescript
-editor.hideRibbonItem(RibbonItemId.Copy);
-```
-
-### Hide Home Ribbon Tab
-
-```Typescript
-editor.hideRibbonTab(RibbonTabId.Home);
-```
-
-### Block Native Copy and Cut
-
-```Typescript
-onCopyCapture={blockClipboard}
-onCutCapture={blockClipboard}
-```
-
-### Block Browser Save and Print Shortcuts
-
-```Typescript
-onKeyDownCapture={blockSaveAndPrint}
-```
-
-This prevents:
-
-- `Ctrl + S` / `Cmd + S`
-- `Ctrl + P` / `Cmd + P`
-
-from triggering browser save or print dialogs.
+The `onKeyDown` handler sets `args.isHandled` to prevent the editor's built-in action and calls `args.event.preventDefault()` to prevent the browser's default action.
 
 ---
 
@@ -90,7 +55,7 @@ Start the development server:
 npm run dev
 ```
 
-Open the application in your browser and load a PPTX document to verify the restrictions.
+Open the application in your browser and verify that the presentation loads and the configured restrictions are applied.
 
 ---
 
@@ -98,18 +63,16 @@ Open the application in your browser and load a PPTX document to verify the rest
 
 | Action | Result |
 | --- | --- |
-| Copy from ribbon | Disabled |
-| Copy via context menu | Blocked |
-| Copy via keyboard shortcuts | Blocked |
+| Copy from Ribbon or context menu | Disabled |
 | Text selection | Disabled |
-| Export/Download | Disabled |
-| Print from application | Disabled |
-| Ctrl/Cmd \+ S | Blocked |
-| Ctrl/Cmd \+ P | Blocked |
+| Export from File menu | Disabled |
+| Print from File menu | Disabled |
+| Ctrl/Cmd + C | Built-in editor copy action is prevented |
+| Ctrl/Cmd + S | Built-in editor action and browser save action are prevented |
+| Ctrl/Cmd + P | Built-in editor action and browser print action are prevented |
 
 ---
 
 ## Security Considerations
 
-The sample restricts content interactions within the application by disabling editor commands and intercepting browser events. While this helps enforce content protection requirements, browser\-based applications cannot completely prevent content capture through operating system\-level screenshot tools, screen recording software, or external devices.
-
+The sample restricts content interactions within the application by disabling editor commands and intercepting keyboard events. Browser-based applications cannot completely prevent content capture through operating system-level screenshot tools, screen recording software, or external devices.

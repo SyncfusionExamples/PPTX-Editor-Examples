@@ -1,78 +1,58 @@
-import { useEffect, useRef, type ClipboardEvent, type KeyboardEvent } from 'react';
 import {
-  PptxEditorComponent,
-  Toolbar,
-  ThumbnailView,
-  Magnification,
-  Navigation,
-  SlideShow,
-  Print,
-  RibbonItemId,
-  RibbonTabId,
-  Inject
+    PptxEditorComponent,
+    Inject,
+    Toolbar,
+    ThumbnailView,
+    Magnification,
+    Navigation,
+    Print,
+    SlideShow,
+    type PptxEditorKeyDownEventArgs
 } from '@syncfusion/ej2-react-pptxeditor';
 
-// Block copy and cut.
-const blockClipboard = (event: ClipboardEvent<HTMLDivElement>): void => {
-  event.preventDefault();
-  event.stopPropagation();
-  event.nativeEvent.stopImmediatePropagation();
-};
-
-// Block Ctrl/Cmd+S and Ctrl/Cmd+P.
-const blockSaveAndPrint = (event: KeyboardEvent<HTMLDivElement>): void => {
-  const key = event.key.toLowerCase();
-  if ((event.ctrlKey || event.metaKey) && (key === 's' || key === 'p')) {
-    event.preventDefault();
-    event.stopPropagation();
-    event.nativeEvent.stopImmediatePropagation();
-  }
-};
-
 function App() {
-  const editorRef = useRef<PptxEditorComponent | null>(null);
 
-  useEffect(() => {
-    const editor = editorRef.current;
-    if (!editor) {
-      return;
+    function onKeyDown(args: PptxEditorKeyDownEventArgs): void {
+        const keyCode: number = args.event.which || args.event.keyCode;
+        const isCtrlKey: boolean =
+            (args.event.ctrlKey || args.event.metaKey)
+                ? true
+                : keyCode === 17;
+
+        // 67 = C, 83 = S, 80 = P
+        if (isCtrlKey && (keyCode === 67 || keyCode === 83 || keyCode === 80)) {
+
+            // Prevent built-in PPTX Editor actions
+            args.isHandled = true;
+
+            // Prevent browser default actions
+            args.event.preventDefault();
+        }
     }
 
-    // Hide Copy on the Home tab.
-    editor.hideRibbonItem(RibbonItemId.Copy);
+    return (
+        <PptxEditorComponent
+            id="pptxEditor"
+            documentPath="https://document.syncfusion.com/content/pptxeditor-resources/Sample.pptx"
 
-    // Hide the Home tab
-    //  editor.hideRibbonTab(RibbonTabId.Home);
-  }, []);
+            // Removes the Print option from the File menu
+            enablePrint={false}
 
-  return (
-    <div
-      className='control-section'
-      onCopyCapture={blockClipboard}
-      onCutCapture={blockClipboard}
-      onKeyDownCapture={blockSaveAndPrint}
-    >
-      {/*
-        PptxEditorComponent properties:
-        enableTextSelection={false} disables text selection.
-        enableDownload={false} disables File -> Export.
-        enableCopy={false} disables copying.
-        enablePrint={false} disables printing.
-        documentPath specifies the PPTX file to load.
-      */}
-      <PptxEditorComponent
-        ref={editorRef}
-        id='editor'
-        enableTextSelection={false}
-        enableDownload={false}
-        enableCopy={false}
-        enablePrint={false}
-        documentPath='/documents/Sample.pptx'
-      >
-        <Inject services={[Toolbar, ThumbnailView, Magnification, Navigation, SlideShow, Print]} />
-      </PptxEditorComponent>
-    </div>
-  );
+            // Removes the Download/Export option from the File menu
+            enableDownload={false}
+
+            // Disables copying through Ribbon UI and context menu
+            enableCopy={false}
+
+            // Disables text selection
+            enableTextSelection={false}
+
+            // Handles keyboard shortcut customization
+            keyDown={onKeyDown}
+        >
+            <Inject services={[Toolbar, ThumbnailView, Magnification, Navigation, Print, SlideShow]} />
+        </PptxEditorComponent>
+    );
 }
 
 export default App;
