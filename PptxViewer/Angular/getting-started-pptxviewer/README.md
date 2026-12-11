@@ -1,4 +1,4 @@
-# Syncfusion Angular PPTX Editor QuickStart
+# Syncfusion Angular PPTX Editor Getting Started
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.5.
 

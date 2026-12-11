@@ -7,7 +7,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "pptx-editor-app": {
+    "getting-started-pptxviewer": {
       "projectType": "application",
       "schematics": {},
       "root": "",
@@ -57,10 +57,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "pptx-editor-app:build:production"
+              "buildTarget": "getting-started-pptxviewer:build:production"
             },
             "development": {
-              "buildTarget": "pptx-editor-app:build:development"
+              "buildTarget": "getting-started-pptxviewer:build:development"
             }
           },
           "defaultConfiguration": "development"
