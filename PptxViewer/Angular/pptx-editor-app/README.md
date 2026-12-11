@@ -1,6 +1,23 @@
-# PptxEditorApp
+# Syncfusion Angular PPTX Editor QuickStart
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.5.
+
+An Angular application that demonstrates the Syncfusion EJ2 PPTX Editor SDK. It opens a PowerPoint presentation in the browser and provides a familiar slide-viewing experience.
+
+The sample loads `Sample.pptx` from the Syncfusion CDN by default.
+
+## Features
+
+- Browser-based viewing for `.pptx` presentations
+- Thumbnail and keyboard navigation
+- Mouse and touch interaction
+- Slide zoom and magnification
+- Full-screen slideshow mode
+- Speaker notes
+- Printing
+- Export to `.pptx`
+- High-fidelity rendering for text, images, shapes, tables, charts, and other presentation elements
+- Slide virtualization for large presentations
 
 ## Development server
 
@@ -36,24 +53,16 @@ ng build
 
 This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
 
-## Running unit tests
+## Current Editing Status
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+The current SDK primarily supports presentation viewing capabilities. Full editing functionality is under active development and is planned for the **2026 Volume 4 main release**, scheduled for mid-December, 2026.
 
-```bash
-ng test
-```
+For the latest details, see the [PPTX Editor release notes](https://help.syncfusion.com/document-processing/release-notes/v35.2.12?type=all#pptx-editor).
 
-## Running end-to-end tests
+## Resources
 
-For end-to-end (e2e) testing, run:
+- [PPTX Editor SDK product information](https://www.syncfusion.com/pptx-editor-sdk)
+- [Syncfusion PPTX Editor documentation](https://help.syncfusion.com/document-processing/powerpoint/pptx-editor/overview)
+- [Syncfusion PPTX Editor demos](https://document.syncfusion.com/#/pptx-editor-sdk)
+- [NPM package: @syncfusion/ej2-angular-pptxeditor](https://www.npmjs.com/package/@syncfusion/ej2-angular-pptxeditor)
 
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
