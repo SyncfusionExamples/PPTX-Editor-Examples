@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:pdf="clr-namespace:Syncfusion.Maui.PdfViewer;assembly=Syncfusion.Maui.PdfViewer"
+             x:Class="PptxViewerMaui.MainPage"
+             Title="PPTX Viewer">
+    <Grid RowDefinitions="Auto,*">
+        <Button x:Name="OpenButton" Text="Open PowerPoint (.pptx)"
+                Margin="12" Clicked="OnOpenClicked" />
+        <pdf:SfPdfViewer x:Name="PdfViewer" Grid.Row="1" />
+        <ActivityIndicator x:Name="Busy" Grid.Row="1" IsRunning="False"
+                           HorizontalOptions="Center" VerticalOptions="Center" />
+    </Grid>
+</ContentPage>
