@@ -1,2 +1,30 @@
-# False positive: base64-encoded binary data embedded in the vendored ej2.min.js bundle (not a credential)
+# False positives: base64-encoded font/image data embedded in the vendored Syncfusion ej2 bundles
+# (asp.net-mvc Scripts/ej2 and Content/ej2). Not credentials.
+14117c07e2b632bd9592aa16d981e28787040166:PptxEditor/getting-started/asp.net-mvc/Content/ej2/bds-dark-lite.css:aws-access-token:774
+14117c07e2b632bd9592aa16d981e28787040166:PptxEditor/getting-started/asp.net-mvc/Content/ej2/bds-dark.css:aws-access-token:774
+14117c07e2b632bd9592aa16d981e28787040166:PptxEditor/getting-started/asp.net-mvc/Content/ej2/bds-lite.css:aws-access-token:997
+14117c07e2b632bd9592aa16d981e28787040166:PptxEditor/getting-started/asp.net-mvc/Content/ej2/bds.css:aws-access-token:997
+14117c07e2b632bd9592aa16d981e28787040166:PptxEditor/getting-started/asp.net-mvc/Content/ej2/bootstrap-dark-lite.css:aws-access-token:554
+14117c07e2b632bd9592aa16d981e28787040166:PptxEditor/getting-started/asp.net-mvc/Content/ej2/bootstrap-dark.css:aws-access-token:554
+14117c07e2b632bd9592aa16d981e28787040166:PptxEditor/getting-started/asp.net-mvc/Content/ej2/bootstrap-lite.css:aws-access-token:554
+14117c07e2b632bd9592aa16d981e28787040166:PptxEditor/getting-started/asp.net-mvc/Content/ej2/bootstrap.css:aws-access-token:554
+14117c07e2b632bd9592aa16d981e28787040166:PptxEditor/getting-started/asp.net-mvc/Content/ej2/compatibility/bootstrap.css:aws-access-token:1
+14117c07e2b632bd9592aa16d981e28787040166:PptxEditor/getting-started/asp.net-mvc/Content/ej2/customized/material3-dark.css:aws-access-token:708
+14117c07e2b632bd9592aa16d981e28787040166:PptxEditor/getting-started/asp.net-mvc/Content/ej2/customized/material3.css:aws-access-token:773
+14117c07e2b632bd9592aa16d981e28787040166:PptxEditor/getting-started/asp.net-mvc/Content/ej2/customized/tailwind3-dark.css:aws-access-token:1045
+14117c07e2b632bd9592aa16d981e28787040166:PptxEditor/getting-started/asp.net-mvc/Content/ej2/customized/tailwind3.css:aws-access-token:1457
+14117c07e2b632bd9592aa16d981e28787040166:PptxEditor/getting-started/asp.net-mvc/Content/ej2/fluent2-dark-lite.css:aws-access-token:1000
+14117c07e2b632bd9592aa16d981e28787040166:PptxEditor/getting-started/asp.net-mvc/Content/ej2/fluent2-dark.css:aws-access-token:1000
+14117c07e2b632bd9592aa16d981e28787040166:PptxEditor/getting-started/asp.net-mvc/Content/ej2/fluent2-highcontrast-lite.css:aws-access-token:1000
+14117c07e2b632bd9592aa16d981e28787040166:PptxEditor/getting-started/asp.net-mvc/Content/ej2/fluent2-highcontrast.css:aws-access-token:1000
+14117c07e2b632bd9592aa16d981e28787040166:PptxEditor/getting-started/asp.net-mvc/Content/ej2/fluent2-lite.css:aws-access-token:1720
+14117c07e2b632bd9592aa16d981e28787040166:PptxEditor/getting-started/asp.net-mvc/Content/ej2/fluent2.css:aws-access-token:1720
+14117c07e2b632bd9592aa16d981e28787040166:PptxEditor/getting-started/asp.net-mvc/Content/ej2/material3-dark-lite.css:aws-access-token:708
+14117c07e2b632bd9592aa16d981e28787040166:PptxEditor/getting-started/asp.net-mvc/Content/ej2/material3-dark.css:aws-access-token:708
+14117c07e2b632bd9592aa16d981e28787040166:PptxEditor/getting-started/asp.net-mvc/Content/ej2/material3-lite.css:aws-access-token:773
+14117c07e2b632bd9592aa16d981e28787040166:PptxEditor/getting-started/asp.net-mvc/Content/ej2/material3.css:aws-access-token:773
+14117c07e2b632bd9592aa16d981e28787040166:PptxEditor/getting-started/asp.net-mvc/Content/ej2/tailwind3-dark-lite.css:aws-access-token:1045
+14117c07e2b632bd9592aa16d981e28787040166:PptxEditor/getting-started/asp.net-mvc/Content/ej2/tailwind3-dark.css:aws-access-token:1045
+14117c07e2b632bd9592aa16d981e28787040166:PptxEditor/getting-started/asp.net-mvc/Content/ej2/tailwind3-lite.css:aws-access-token:1457
+14117c07e2b632bd9592aa16d981e28787040166:PptxEditor/getting-started/asp.net-mvc/Content/ej2/tailwind3.css:aws-access-token:1457
 14117c07e2b632bd9592aa16d981e28787040166:PptxEditor/getting-started/asp.net-mvc/Scripts/ej2/ej2.min.js:aws-access-token:1
