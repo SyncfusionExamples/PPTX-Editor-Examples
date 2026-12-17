@@ -1,0 +1,2 @@
+# False positive: base64-encoded binary data embedded in the vendored ej2.min.js bundle (not a credential)
+14117c07e2b632bd9592aa16d981e28787040166:PptxEditor/getting-started/asp.net-mvc/Scripts/ej2/ej2.min.js:aws-access-token:1
