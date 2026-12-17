@@ -1,4 +1,4 @@
-# PptxEditorApp
+# Syncfusion EJ2 PPTX Editor QuickStart
 
 An Angular sample application that demonstrates the Syncfusion EJ2 PPTX Editor SDK. It allows users to open, view, and edit PowerPoint presentations directly in the browser.
 
