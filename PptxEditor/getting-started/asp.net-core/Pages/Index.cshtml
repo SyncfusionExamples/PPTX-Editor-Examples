@@ -1,0 +1,12 @@
+﻿@page
+@model IndexModel
+
+<ejs-pptxeditor id="pptxeditor"
+                documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx">
+</ejs-pptxeditor>
+
+@section Scripts {
+    <script>
+        ej.pptxeditor.PptxEditor.Inject(ej.pptxeditor.Toolbar, ej.pptxeditor.ThumbnailView, ej.pptxeditor.Magnification, ej.pptxeditor.Navigation, ej.pptxeditor.Print, ej.pptxeditor.SlideShow, ej.pptxeditor.Editor);
+    </script>
+}
