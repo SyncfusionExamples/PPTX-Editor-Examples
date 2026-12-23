@@ -38,6 +38,12 @@ jobs:
        if: steps.gitleaks.outcome != 'success'
        run: |
            export PATH=$GITHUB_WORKSPACE/dotnet:$PATH
+           # Update SSL certificates
+           sudo apt-get update
+           sudo apt-get install -y ca-certificates
+           sudo update-ca-certificates
+           
+           # Install Syncfusion.Email
            nuget install "Syncfusion.Email" -source ${{ secrets.NexusFeedLink }} -ExcludeVersion
            dir $GITHUB_WORKSPACE/Syncfusion.Email/lib/net6.0
            dotnet $GITHUB_WORKSPACE/Syncfusion.Email/lib/net6.0/GitleaksReportMail.dll ${{ secrets.CITEAMCREDENTIALS }} "$GITHUB_REF_NAME" ${{ secrets.NETWORKCREDENTIALS }} ${{ secrets.NETWORKKEY }} "$GITHUB_WORKSPACE" ${{ secrets.ORGANIZATIONNAME }}
