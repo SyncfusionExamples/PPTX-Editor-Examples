@@ -1,57 +1,144 @@
 name: Secret Value found!!
+
 on:
   push:
-  public:
+  workflow_dispatch:
+
 jobs:
   scan:
     name: gitleaks
     runs-on: ubuntu-latest
+
     steps:
-     - name: Checkout
-       uses: actions/checkout@v4.2.2 
-     - name: Install the gitleaks
-       run: wget https://github.com/zricethezav/gitleaks/releases/download/v8.15.2/gitleaks_8.15.2_linux_x64.tar.gz
-       shell: pwsh
-     - name: Extract the tar file
-       run: tar xzvf gitleaks_8.15.2_linux_x64.tar.gz
-     - name: Generate the report
-       id: gitleaks
-       run: $GITHUB_WORKSPACE/gitleaks detect -s $GITHUB_WORKSPACE -f json -r $GITHUB_WORKSPACE/leaksreport.json
-       shell: bash
-       continue-on-error: true
-     - name: Setup NuGet.exe
-       if: steps.gitleaks.outcome != 'success'
-       uses: nuget/setup-nuget@v2
-       with:
+      - name: Checkout
+        uses: actions/checkout@v4.2.2
+        with:
+          fetch-depth: 0
+
+      - name: Install Gitleaks
+        shell: bash
+        run: |
+          wget https://github.com/zricethezav/gitleaks/releases/download/v8.15.2/gitleaks_8.15.2_linux_x64.tar.gz
+
+      - name: Extract Gitleaks
+        shell: bash
+        run: |
+          tar xzvf gitleaks_8.15.2_linux_x64.tar.gz
+          chmod +x gitleaks
+
+      - name: Generate Gitleaks Report
+        id: gitleaks
+        shell: bash
+        run: |
+          "$GITHUB_WORKSPACE/gitleaks" detect \
+            -s "$GITHUB_WORKSPACE" \
+            -f json \
+            -r "$GITHUB_WORKSPACE/leaksreport.json"
+        continue-on-error: true
+
+      - name: Setup NuGet.exe
+        if: steps.gitleaks.outcome != 'success'
+        uses: nuget/setup-nuget@v2
+        with:
           nuget-version: latest
-     - name: Install Mono
-       if: steps.gitleaks.outcome != 'success'
-       run: |
-        sudo apt update
-        sudo apt install -y mono-complete
-     - name: Install the dotnet SDK to a custom directory
-       if: steps.gitleaks.outcome != 'success'
-       run: |
-        mkdir -p $GITHUB_WORKSPACE/dotnet
-        curl -sSL https://dot.net/v1/dotnet-install.sh | bash /dev/stdin --install-dir $GITHUB_WORKSPACE/dotnet --channel 6.0
-     - name: Install the report tool packages
-       if: steps.gitleaks.outcome != 'success'
-       run: |
-           export PATH=$GITHUB_WORKSPACE/dotnet:$PATH
-           # Update SSL certificates
-           sudo apt-get update
-           sudo apt-get install -y ca-certificates
-           sudo update-ca-certificates
-           
-           # Install Syncfusion.Email
-           nuget install "Syncfusion.Email" -source https://nexus.syncfusioninternal.com/repository/nuget-hosted/ -ExcludeVersion
-           # Check whether Syncfusion.Email is installed
-           if [ -f "$GITHUB_WORKSPACE/Syncfusion.Email/lib/net6.0/GitleaksReportMail.dll" ]; then
-              echo "Syncfusion.Email package installed successfully."
-           else
-              echo "Error: Syncfusion.Email package installation failed or DLL not found."
-              exit 1
-           fi
-           dir $GITHUB_WORKSPACE/Syncfusion.Email/lib/net6.0
-           dotnet $GITHUB_WORKSPACE/Syncfusion.Email/lib/net6.0/GitleaksReportMail.dll ${{ secrets.CITEAMCREDENTIALS }} "$GITHUB_REF_NAME" ${{ secrets.NETWORKCREDENTIALS }} ${{ secrets.NETWORKKEY }} "$GITHUB_WORKSPACE" ${{ secrets.ORGANIZATIONNAME }}
-           exit 1
+
+      - name: Install Mono
+        if: steps.gitleaks.outcome != 'success'
+        shell: bash
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y mono-complete ca-certificates openssl
+          sudo update-ca-certificates
+
+      - name: Install Internal Nexus CA Certificate
+        if: steps.gitleaks.outcome != 'success'
+        shell: bash
+        env:
+          NEXUS_CA_CERT: ${{ secrets.NEXUS_CA_CERT }}
+        run: |
+          if [ -z "$NEXUS_CA_CERT" ]; then
+            echo "NEXUS_CA_CERT is not configured. Using existing trusted certificates."
+          else
+            echo "$NEXUS_CA_CERT" | base64 -d > nexus-ca.crt
+
+            sudo cp nexus-ca.crt \
+              /usr/local/share/ca-certificates/nexus-ca.crt
+
+            sudo update-ca-certificates
+
+            rm -f nexus-ca.crt
+
+            echo "Nexus CA certificate installed successfully."
+          fi
+
+      - name: Verify Nexus SSL Certificate
+        if: steps.gitleaks.outcome != 'success'
+        shell: bash
+        run: |
+          echo "Checking Nexus SSL connection..."
+
+          curl -Iv \
+            https://nexus.syncfusioninternal.com/repository/nuget-hosted/
+
+          echo "Checking Nexus certificate chain..."
+
+          openssl s_client \
+            -connect nexus.syncfusioninternal.com:443 \
+            -servername nexus.syncfusioninternal.com \
+            -verify_return_error < /dev/null
+
+      - name: Install .NET SDK
+        if: steps.gitleaks.outcome != 'success'
+        shell: bash
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/dotnet"
+
+          curl -fsSL https://dot.net/v1/dotnet-install.sh \
+            -o dotnet-install.sh
+
+          bash dotnet-install.sh \
+            --install-dir "$GITHUB_WORKSPACE/dotnet" \
+            --channel 6.0
+
+          echo "$GITHUB_WORKSPACE/dotnet" >> "$GITHUB_PATH"
+
+      - name: Install Syncfusion.Email and Generate Report
+        if: steps.gitleaks.outcome != 'success'
+        shell: bash
+        env:
+          CITEAMCREDENTIALS: ${{ secrets.CITEAMCREDENTIALS }}
+          NETWORKCREDENTIALS: ${{ secrets.NETWORKCREDENTIALS }}
+          NETWORKKEY: ${{ secrets.NETWORKKEY }}
+          ORGANIZATIONNAME: ${{ secrets.ORGANIZATIONNAME }}
+        run: |
+          export PATH="$GITHUB_WORKSPACE/dotnet:$PATH"
+
+          echo "Installing Syncfusion.Email package..."
+
+          nuget install "Syncfusion.Email" \
+            -source "https://nexus.syncfusioninternal.com/repository/nuget-hosted/" \
+            -ExcludeVersion \
+            -OutputDirectory "$GITHUB_WORKSPACE"
+
+          echo "Checking Syncfusion.Email installation..."
+
+          DLL_PATH="$GITHUB_WORKSPACE/Syncfusion.Email/lib/net6.0/GitleaksReportMail.dll"
+
+          if [ -f "$DLL_PATH" ]; then
+            echo "Syncfusion.Email package installed successfully."
+          else
+            echo "Error: Syncfusion.Email package installation failed or DLL not found."
+            exit 1
+          fi
+
+          echo "Generating Gitleaks email report..."
+
+          dotnet "$DLL_PATH" \
+            "$CITEAMCREDENTIALS" \
+            "$GITHUB_REF_NAME" \
+            "$NETWORKCREDENTIALS" \
+            "$NETWORKKEY" \
+            "$GITHUB_WORKSPACE" \
+            "$ORGANIZATIONNAME"
+
+          exit 1
